@@ -96,7 +96,7 @@ export const SystemOverviewScreen: FC = () => {
               <Stat icon={TagsIcon} label='Категории' value={categories?.length ?? 0} href={ROUTES.SYSTEM_CATEGORIES} />
               <Stat
                 icon={SlidersHorizontalIcon}
-                label='Спецификации'
+                label='Характеристики'
                 value={specifications?.length ?? 0}
                 href={ROUTES.SYSTEM_SPECIFICATIONS}
               />

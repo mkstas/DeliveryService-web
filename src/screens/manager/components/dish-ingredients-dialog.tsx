@@ -10,6 +10,7 @@ import {
   setServerError,
   SubmitButton,
 } from '@/features/form';
+import { useIngredients } from '@/screens/ingredients';
 import type { Dish, DishIngredient } from '@/shared/api';
 import { FieldGroup, Skeleton } from '@/shared/ui';
 import { type FC } from 'react';
@@ -17,7 +18,6 @@ import { ChevronDownIcon, LeafyGreenIcon } from 'lucide-react';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import { useAddMyDishIngredient, useRemoveMyDishIngredient } from '../hooks/mutations';
-import { useMyRestaurant } from '../hooks/queries';
 
 const addIngredientFormSchema = z.object({
   ingredientId: z.string().min(1, 'Выберите ингредиент'),
@@ -32,11 +32,9 @@ type AddDishIngredientFormProps = {
 
 const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, usedIngredientIds }) => {
   const addIngredient = useAddMyDishIngredient();
-  const { data: restaurant, isLoading: isLoadingRestaurant } = useMyRestaurant();
+  const { data: ingredients, isLoading: isLoadingIngredients } = useIngredients();
 
-  const availableIngredients = (restaurant?.ingredients ?? []).filter(
-    ingredient => !usedIngredientIds.includes(ingredient.id),
-  );
+  const availableIngredients = (ingredients ?? []).filter(ingredient => !usedIngredientIds.includes(ingredient.id));
 
   const form = useForm({
     defaultValues: { ingredientId: '' } as AddIngredientFormSchema,
@@ -61,7 +59,7 @@ const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, usedIng
 
   return (
     <div className='flex flex-col gap-2'>
-      {isLoadingRestaurant ? (
+      {isLoadingIngredients ? (
         <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3'>
           <Skeleton className='h-8 w-full' />
           <Skeleton className='h-8 w-24 shrink-0' />

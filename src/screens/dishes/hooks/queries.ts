@@ -32,6 +32,7 @@ export const usePagedDishes = (search: string | undefined, page: number) => {
 
 export const useInfiniteDishes = (filters: DishFilters) => {
   const restaurantIdsKey = [...filters.restaurantIds].sort().join(',');
+  const ingredientIdsKey = [...filters.ingredientIds].sort().join(',');
 
   return useInfiniteQuery({
     queryKey: [
@@ -41,6 +42,7 @@ export const useInfiniteDishes = (filters: DishFilters) => {
       filters.maxPrice ?? '',
       filters.categoryId ?? '',
       restaurantIdsKey,
+      ingredientIdsKey,
     ],
     initialPageParam: 1,
     queryFn: async ({ pageParam }) => {
@@ -50,6 +52,7 @@ export const useInfiniteDishes = (filters: DishFilters) => {
           maxPrice: filters.maxPrice,
           categoryId: filters.categoryId,
           restaurantIds: filters.restaurantIds,
+          ingredientIds: filters.ingredientIds,
           page: pageParam,
           pageSize: PAGE_SIZE,
         },

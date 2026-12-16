@@ -11,11 +11,11 @@ export const ROUTES = {
   SYSTEM_ROLES: '/system/roles',
   SYSTEM_RESTAURANTS: '/system/restaurants',
   SYSTEM_CATEGORIES: '/system/categories',
+  SYSTEM_INGREDIENTS: '/system/ingredients',
   SYSTEM_SPECIFICATIONS: '/system/specifications',
   SYSTEM_DISHES: '/system/dishes',
   SYSTEM_ORDERS: '/system/orders',
   DASHBOARD: '/dashboard',
-  DASHBOARD_INGREDIENTS: '/dashboard/ingredients',
   DASHBOARD_DISHES: '/dashboard/dishes',
   DASHBOARD_ORDERS: '/dashboard/orders',
 };

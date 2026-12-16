@@ -16,7 +16,7 @@ import {
 import { SidebarOrgMenu } from '@/widgets/system-sidebar/components/sidebar-org-menu';
 import { SidebarUserMenu } from '@/widgets/system-sidebar/components/sidebar-user-menu';
 import { type FC } from 'react';
-import { ClipboardListIcon, LeafyGreenIcon, LucideIcon, SoupIcon, StoreIcon } from 'lucide-react';
+import { ClipboardListIcon, LucideIcon, SoupIcon, StoreIcon } from 'lucide-react';
 import Link from 'next/link';
 
 type MenuItem = {
@@ -37,10 +37,7 @@ export const dashboardMenuGroups: MenuGroup[] = [
   },
   {
     label: 'Меню',
-    items: [
-      { href: ROUTES.DASHBOARD_INGREDIENTS, label: 'Ингредиенты', icon: LeafyGreenIcon },
-      { href: ROUTES.DASHBOARD_DISHES, label: 'Блюда', icon: SoupIcon },
-    ],
+    items: [{ href: ROUTES.DASHBOARD_DISHES, label: 'Блюда', icon: SoupIcon }],
   },
   {
     label: 'Заказы',

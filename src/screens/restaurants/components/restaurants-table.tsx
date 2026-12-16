@@ -10,7 +10,6 @@ import { ImageIcon } from 'lucide-react';
 import { useRemoveRestaurantImage, useUploadRestaurantImage } from '../hooks/mutations';
 import { usePagedRestaurants } from '../hooks/queries';
 import { RestaurantAddressesDialog } from './restaurant-addresses-dialog';
-import { RestaurantIngredientsDialog } from './restaurant-ingredients-dialog';
 import { RestaurantManagersDialog } from './restaurant-managers-dialog';
 import { UpdateRestaurantDialog } from './update-restaurant-dialog';
 
@@ -52,7 +51,6 @@ export const RestaurantsTable = ({ search }: { search?: string }) => {
         <>
           <RestaurantAddressesDialog restaurant={restaurant} />
           <RestaurantManagersDialog restaurant={restaurant} />
-          <RestaurantIngredientsDialog restaurant={restaurant} />
           <ImageUploadDialog
             ariaLabel={`Загрузить изображение ресторана «${restaurant.name}»`}
             name={restaurant.name}

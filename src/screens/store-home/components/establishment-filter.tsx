@@ -1,7 +1,8 @@
 'use client';
 
 import type { Restaurant } from '@/shared/api';
-import { CheckboxList, Skeleton } from '@/shared/ui';
+import { CheckboxList, SearchInput, Skeleton } from '@/shared/ui';
+import { useMemo, useState } from 'react';
 
 type EstablishmentFilterProps = {
   restaurants?: Restaurant[] | null;
@@ -13,6 +14,18 @@ type EstablishmentFilterProps = {
 const SKELETON_WIDTHS = ['w-3/4', 'w-2/3', 'w-4/5'];
 
 export const EstablishmentFilter = ({ restaurants, isLoading, selectedIds, onToggle }: EstablishmentFilterProps) => {
+  const [search, setSearch] = useState('');
+
+  const visibleRestaurants = useMemo(() => {
+    const normalized = search.trim().toLocaleLowerCase('ru-RU');
+
+    return [...(restaurants ?? [])]
+      .filter(restaurant => restaurant.name.toLocaleLowerCase('ru-RU').includes(normalized))
+      .sort((left, right) => left.name.localeCompare(right.name, 'ru', { sensitivity: 'base' }));
+  }, [restaurants, search]);
+
+  const hasRestaurants = (restaurants?.length ?? 0) > 0;
+
   return (
     <div className='flex flex-col gap-3'>
       <span className='text-sm font-medium'>Заведения</span>
@@ -25,18 +38,30 @@ export const EstablishmentFilter = ({ restaurants, isLoading, selectedIds, onTog
             </div>
           ))}
         </div>
-      ) : restaurants && restaurants.length > 0 ? (
-        <CheckboxList
-          items={restaurants}
-          idPrefix='store-restaurant-filter'
-          getId={restaurant => restaurant.id}
-          getLabel={restaurant => restaurant.name}
-          selectedIds={selectedIds}
-          onToggle={(restaurant, checked) => onToggle(restaurant.id, checked)}
-          className='grid max-h-64 scrollbar-thin gap-2 overflow-y-auto'
-        />
-      ) : (
+      ) : !hasRestaurants ? (
         <p className='text-sm text-muted-foreground'>Заведения не найдены</p>
+      ) : (
+        <div className='flex flex-col gap-2'>
+          <SearchInput
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            placeholder='Поиск по названию'
+            aria-label='Поиск заведения по названию'
+          />
+          {visibleRestaurants.length > 0 ? (
+            <CheckboxList
+              items={visibleRestaurants}
+              idPrefix='store-restaurant-filter'
+              getId={restaurant => restaurant.id}
+              getLabel={restaurant => restaurant.name}
+              selectedIds={selectedIds}
+              onToggle={(restaurant, checked) => onToggle(restaurant.id, checked)}
+              className='grid max-h-64 scrollbar-thin gap-2 overflow-y-auto'
+            />
+          ) : (
+            <p className='text-sm text-muted-foreground'>Ничего не найдено</p>
+          )}
+        </div>
       )}
     </div>
   );

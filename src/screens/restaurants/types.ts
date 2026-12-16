@@ -36,17 +36,3 @@ export type RemoveRestaurantAddressData = {
   restaurantId: string;
   addressId: string;
 };
-
-export type AddRestaurantIngredientData = {
-  restaurantId: string;
-  name: string;
-};
-
-export type UpdateRestaurantIngredientData = {
-  name: string;
-};
-
-export type RemoveRestaurantIngredientData = {
-  restaurantId: string;
-  ingredientId: string;
-};

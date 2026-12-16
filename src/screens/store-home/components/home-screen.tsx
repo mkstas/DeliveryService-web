@@ -2,6 +2,7 @@
 
 import { useCategories } from '@/screens/categories';
 import { useDishes, useInfiniteDishes } from '@/screens/dishes';
+import { useCatalogIngredients } from '@/screens/ingredients';
 import { useRestaurants } from '@/screens/restaurants';
 import type { Dish, DishFilters } from '@/shared/api';
 import { useDebouncedValue, useInfiniteScroll } from '@/shared/lib/hooks';
@@ -13,6 +14,7 @@ import { DishCard } from './dish-card';
 import { DishCardSkeleton } from './dish-card-skeleton';
 import { EstablishmentFilter } from './establishment-filter';
 import { HomeHero } from './home-hero';
+import { IngredientFilter } from './ingredient-filter';
 import { MobileCategorySelect } from './mobile-category-select';
 import { MobileFilters } from './mobile-filters';
 import { PriceFilter } from './price-filter';
@@ -38,9 +40,11 @@ export const HomeScreen = () => {
   const { data: allDishes } = useDishes();
   const { data: restaurants, isLoading: isLoadingRestaurants } = useRestaurants();
   const { data: categories, isLoading: isLoadingCategories } = useCategories();
+  const { data: ingredients, isLoading: isLoadingIngredients } = useCatalogIngredients();
 
   const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
   const [restaurantIds, setRestaurantIds] = useState<string[]>([]);
+  const [ingredientIds, setIngredientIds] = useState<string[]>([]);
   const [categoryId, setCategoryId] = useState<string | undefined>();
 
   const filters = useMemo<DishFilters>(
@@ -48,9 +52,10 @@ export const HomeScreen = () => {
       minPrice: priceRange?.[0],
       maxPrice: priceRange?.[1],
       restaurantIds,
+      ingredientIds,
       categoryId,
     }),
-    [priceRange, restaurantIds, categoryId],
+    [priceRange, restaurantIds, ingredientIds, categoryId],
   );
   const debouncedFilters = useDebouncedValue(filters, 300);
 
@@ -84,11 +89,19 @@ export const HomeScreen = () => {
     );
   };
 
-  const hasActiveFilters = priceRange !== null || restaurantIds.length > 0 || categoryId !== undefined;
+  const toggleIngredient = (ingredientId: string, checked: boolean) => {
+    setIngredientIds(current =>
+      checked ? [...new Set([...current, ingredientId])] : current.filter(id => id !== ingredientId),
+    );
+  };
+
+  const hasActiveFilters =
+    priceRange !== null || restaurantIds.length > 0 || ingredientIds.length > 0 || categoryId !== undefined;
 
   const resetFilters = () => {
     setPriceRange(null);
     setRestaurantIds([]);
+    setIngredientIds([]);
     setCategoryId(undefined);
   };
 
@@ -98,7 +111,7 @@ export const HomeScreen = () => {
     <div className='flex flex-col gap-6'>
       <HomeHero />
 
-      <div className='sticky top-16 z-20 -mx-2 flex items-center gap-2 bg-background/95 px-2 py-2 backdrop-blur lg:hidden'>
+      <div className='sticky top-16 z-20 flex items-center gap-2 rounded-xl border bg-background/95 p-2 backdrop-blur lg:hidden'>
         <MobileFilters
           bounds={bounds}
           priceRange={priceRange}
@@ -107,6 +120,10 @@ export const HomeScreen = () => {
           isLoadingRestaurants={isLoadingRestaurants}
           selectedRestaurantIds={new Set(restaurantIds)}
           onToggleRestaurant={toggleRestaurant}
+          ingredients={ingredients}
+          isLoadingIngredients={isLoadingIngredients}
+          selectedIngredientIds={new Set(ingredientIds)}
+          onToggleIngredient={toggleIngredient}
           hasActiveFilters={hasActiveFilters}
           onReset={resetFilters}
         />
@@ -143,6 +160,12 @@ export const HomeScreen = () => {
                 isLoading={isLoadingRestaurants}
                 selectedIds={new Set(restaurantIds)}
                 onToggle={toggleRestaurant}
+              />
+              <IngredientFilter
+                ingredients={ingredients}
+                isLoading={isLoadingIngredients}
+                selectedIds={new Set(ingredientIds)}
+                onToggle={toggleIngredient}
               />
             </CardContent>
           </Card>

@@ -114,45 +114,6 @@ export const useRemoveMyRestaurantAddress = () => {
 };
 
 /**
- * Adds an ingredient to the current manager restaurant.
- */
-export const useAddMyRestaurantIngredient = () => {
-  const invalidate = useInvalidateRestaurant();
-
-  return useMutation({
-    mutationFn: (name: string) =>
-      http<void>(apiEndpoints.restaurants.myIngredients, { method: 'POST', body: { name } }),
-    onSuccess: invalidate,
-  });
-};
-
-/**
- * Updates an ingredient of the current manager restaurant.
- */
-export const useUpdateMyRestaurantIngredient = () => {
-  const invalidate = useInvalidateRestaurant();
-
-  return useMutation({
-    mutationFn: ({ ingredientId, name }: { ingredientId: string; name: string }) =>
-      http<void>(apiEndpoints.restaurants.myIngredient(ingredientId), { method: 'PUT', body: { name } }),
-    onSuccess: invalidate,
-  });
-};
-
-/**
- * Removes an ingredient from the current manager restaurant.
- */
-export const useRemoveMyRestaurantIngredient = () => {
-  const invalidate = useInvalidateRestaurant();
-
-  return useMutation({
-    mutationFn: (ingredientId: string) =>
-      http<void>(apiEndpoints.restaurants.myIngredient(ingredientId), { method: 'DELETE' }),
-    onSuccess: invalidate,
-  });
-};
-
-/**
  * Creates a dish in the current manager restaurant.
  */
 export const useCreateMyDish = () => {

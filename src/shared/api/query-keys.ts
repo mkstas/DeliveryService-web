@@ -9,6 +9,7 @@ export const queryKeys = {
   myRestaurant: ['my_restaurant'] as const,
   restaurants: ['restaurants'] as const,
   categories: ['categories'] as const,
+  ingredients: ['ingredients'] as const,
   specifications: ['specifications'] as const,
   dishes: ['dishes'] as const,
   dishSpecifications: ['dish_specifications'] as const,

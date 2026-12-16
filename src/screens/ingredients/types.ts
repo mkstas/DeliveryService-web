@@ -1,5 +1,4 @@
 export type CreateIngredientData = {
-  restaurantId: string;
   name: string;
 };
 

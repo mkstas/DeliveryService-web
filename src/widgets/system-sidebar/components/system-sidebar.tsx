@@ -15,6 +15,7 @@ import {
   ClipboardListIcon,
   ClipboardPenLineIcon,
   LayoutGridCirclesIcon,
+  LeafyGreenIcon,
   LucideIcon,
   SoupIcon,
   StoreIcon,
@@ -52,7 +53,8 @@ export const menuGroups: MenuGroup[] = [
     label: 'Продукты',
     items: [
       { href: ROUTES.SYSTEM_CATEGORIES, label: 'Категории', icon: LayoutGridCirclesIcon },
-      { href: ROUTES.SYSTEM_SPECIFICATIONS, label: 'Спецификации', icon: ClipboardPenLineIcon },
+      { href: ROUTES.SYSTEM_INGREDIENTS, label: 'Ингредиенты', icon: LeafyGreenIcon },
+      { href: ROUTES.SYSTEM_SPECIFICATIONS, label: 'Характеристики', icon: ClipboardPenLineIcon },
       { href: ROUTES.SYSTEM_DISHES, label: 'Блюда', icon: SoupIcon },
     ],
   },

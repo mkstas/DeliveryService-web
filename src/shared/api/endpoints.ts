@@ -33,20 +33,21 @@ export const apiEndpoints = {
     me: 'restaurants/me',
     myAddresses: 'restaurants/me/addresses',
     myAddress: (addressId: string) => `restaurants/me/addresses/${addressId}`,
-    myIngredients: 'restaurants/me/ingredients',
-    myIngredient: (ingredientId: string) => `restaurants/me/ingredients/${ingredientId}`,
     users: 'restaurants/users',
     user: (restaurantId: string, userId: string) => `restaurants/${restaurantId}/users/${userId}`,
     addresses: 'restaurants/addresses',
     address: (restaurantId: string, addressId: string) => `restaurants/${restaurantId}/addresses/${addressId}`,
-    ingredients: 'restaurants/ingredients',
-    ingredient: (restaurantId: string, ingredientId: string) =>
-      `restaurants/${restaurantId}/ingredients/${ingredientId}`,
   },
   categories: {
     all: 'categories',
     paged: 'categories/page',
     byId: (categoryId: string) => `categories/${categoryId}`,
+  },
+  ingredients: {
+    all: 'ingredients',
+    catalog: 'ingredients/catalog',
+    paged: 'ingredients/page',
+    byId: (ingredientId: string) => `ingredients/${ingredientId}`,
   },
   specifications: {
     all: 'specifications',

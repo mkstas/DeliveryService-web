@@ -1,7 +1,9 @@
 'use client';
 
+import { CreateNamedEntityDialog } from '@/features/crud';
 import { SearchInput } from '@/shared/ui';
-import { CreateIngredientDialog } from './create-ingredient-dialog';
+import { useCreateIngredient } from '../hooks/mutations';
+import { ingredientTexts } from '../texts';
 
 type IngredientsActionsProps = {
   search: string;
@@ -9,6 +11,8 @@ type IngredientsActionsProps = {
 };
 
 export const IngredientsActions = ({ search, onSearchChange }: IngredientsActionsProps) => {
+  const createIngredient = useCreateIngredient();
+
   return (
     <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
       <SearchInput
@@ -17,7 +21,11 @@ export const IngredientsActions = ({ search, onSearchChange }: IngredientsAction
         placeholder='Поиск по названию'
         aria-label='Поиск ингредиента по названию'
       />
-      <CreateIngredientDialog />
+      <CreateNamedEntityDialog
+        texts={ingredientTexts}
+        onSave={name => createIngredient.mutateAsync({ name })}
+        triggerClassName='max-sm:w-full'
+      />
     </div>
   );
 };

@@ -5,8 +5,5 @@ export * from './components/overview-screen';
 export * from './components/dishes-actions';
 export * from './components/dishes-table';
 export * from './components/dishes-screen';
-export * from './components/ingredients-actions';
-export * from './components/ingredients-table';
-export * from './components/ingredients-screen';
 export * from './components/orders-table';
 export * from './components/orders-screen';

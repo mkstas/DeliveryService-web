@@ -46,7 +46,6 @@ export type RestaurantUser = {
 
 export type Ingredient = {
   id: string;
-  restaurantId: string;
   name: string;
 };
 
@@ -56,7 +55,6 @@ export type Restaurant = {
   imageUrl: string | null;
   addresses: RestaurantAddress[];
   users: RestaurantUser[];
-  ingredients: Ingredient[];
 };
 
 export type Category = {
@@ -99,6 +97,7 @@ export type DishFilters = {
   maxPrice?: number;
   categoryId?: string;
   restaurantIds: string[];
+  ingredientIds: string[];
 };
 
 export type CartItem = {

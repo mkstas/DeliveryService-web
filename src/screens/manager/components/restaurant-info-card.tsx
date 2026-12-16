@@ -5,7 +5,7 @@ import type { Restaurant } from '@/shared/api';
 import { getRestaurantImageUrl, ROUTES } from '@/shared/config';
 import { Avatar, AvatarFallback, AvatarImage, Card, CardContent, CardHeader, CardTitle, Skeleton } from '@/shared/ui';
 import { type FC } from 'react';
-import { ImageIcon, LeafyGreenIcon, SoupIcon, StoreIcon } from 'lucide-react';
+import { ImageIcon, SoupIcon, StoreIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRemoveMyRestaurantImage, useUploadMyRestaurantImage } from '../hooks/mutations';
 import { EditRestaurantDialog } from './edit-restaurant-dialog';
@@ -93,12 +93,6 @@ export const RestaurantInfoCard: FC<{ restaurant: Restaurant; dishCount: number 
       <CardContent>
         <div className='grid gap-3 sm:grid-cols-2'>
           <Stat icon={SoupIcon} label='Блюда' value={dishCount} href={ROUTES.DASHBOARD_DISHES} />
-          <Stat
-            icon={LeafyGreenIcon}
-            label='Ингредиенты'
-            value={restaurant.ingredients.length}
-            href={ROUTES.DASHBOARD_INGREDIENTS}
-          />
         </div>
       </CardContent>
     </Card>

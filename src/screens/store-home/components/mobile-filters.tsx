@@ -1,6 +1,6 @@
 'use client';
 
-import type { Restaurant } from '@/shared/api';
+import type { Ingredient, Restaurant } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -15,6 +15,7 @@ import {
 import { type FC, useState } from 'react';
 import { FunnelIcon } from 'lucide-react';
 import { EstablishmentFilter } from './establishment-filter';
+import { IngredientFilter } from './ingredient-filter';
 import { PriceFilter } from './price-filter';
 
 type MobileFiltersProps = {
@@ -25,6 +26,10 @@ type MobileFiltersProps = {
   isLoadingRestaurants?: boolean;
   selectedRestaurantIds: Set<string>;
   onToggleRestaurant: (restaurantId: string, checked: boolean) => void;
+  ingredients?: Ingredient[] | null;
+  isLoadingIngredients?: boolean;
+  selectedIngredientIds: Set<string>;
+  onToggleIngredient: (ingredientId: string, checked: boolean) => void;
   hasActiveFilters: boolean;
   onReset: () => void;
 };
@@ -37,6 +42,10 @@ export const MobileFilters: FC<MobileFiltersProps> = ({
   isLoadingRestaurants,
   selectedRestaurantIds,
   onToggleRestaurant,
+  ingredients,
+  isLoadingIngredients,
+  selectedIngredientIds,
+  onToggleIngredient,
   onReset,
 }) => {
   const [open, setOpen] = useState(false);
@@ -49,7 +58,7 @@ export const MobileFilters: FC<MobileFiltersProps> = ({
       <DialogContent className='sm:max-w-md'>
         <DialogHeader>
           <DialogTitle>Фильтры</DialogTitle>
-          <DialogDescription>Подберите блюда по цене и заведению</DialogDescription>
+          <DialogDescription>Подберите блюда по цене, заведению и ингредиентам</DialogDescription>
         </DialogHeader>
 
         <div className='flex flex-col gap-5'>
@@ -60,6 +69,12 @@ export const MobileFilters: FC<MobileFiltersProps> = ({
             isLoading={isLoadingRestaurants}
             selectedIds={selectedRestaurantIds}
             onToggle={onToggleRestaurant}
+          />
+          <IngredientFilter
+            ingredients={ingredients}
+            isLoading={isLoadingIngredients}
+            selectedIds={selectedIngredientIds}
+            onToggle={onToggleIngredient}
           />
         </div>
 

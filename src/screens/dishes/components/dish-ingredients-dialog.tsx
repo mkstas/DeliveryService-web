@@ -10,7 +10,7 @@ import {
   setServerError,
   SubmitButton,
 } from '@/features/form';
-import { useRestaurants } from '@/screens/restaurants';
+import { useIngredients } from '@/screens/ingredients';
 import type { Dish, DishIngredient } from '@/shared/api';
 import { FieldGroup } from '@/shared/ui';
 import { type FC } from 'react';
@@ -27,18 +27,14 @@ type AddIngredientFormSchema = z.infer<typeof addIngredientFormSchema>;
 
 type AddDishIngredientFormProps = {
   dishId: string;
-  restaurantId: string;
   usedIngredientIds: string[];
 };
 
-const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, restaurantId, usedIngredientIds }) => {
+const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, usedIngredientIds }) => {
   const addIngredient = useAddDishIngredient();
-  const { data: restaurants } = useRestaurants();
+  const { data: ingredients } = useIngredients();
 
-  const restaurant = restaurants?.find(item => item.id === restaurantId);
-  const availableIngredients = (restaurant?.ingredients ?? []).filter(
-    ingredient => !usedIngredientIds.includes(ingredient.id),
-  );
+  const availableIngredients = (ingredients ?? []).filter(ingredient => !usedIngredientIds.includes(ingredient.id));
 
   const form = useForm({
     defaultValues: { ingredientId: '' } as AddIngredientFormSchema,
@@ -78,7 +74,7 @@ const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, restaur
         </FieldGroup>
       </FormShell>
       {!hasAvailableIngredients && (
-        <p className='text-sm text-muted-foreground'>Все ингредиенты ресторана уже добавлены в блюдо.</p>
+        <p className='text-sm text-muted-foreground'>Все ингредиенты каталога уже добавлены в блюдо.</p>
       )}
     </div>
   );
@@ -117,7 +113,6 @@ export const DishIngredientsDialog: FC<{ dish: Dish }> = ({ dish }) => {
       <>
         <AddDishIngredientForm
           dishId={dish.id}
-          restaurantId={dish.restaurantId}
           usedIngredientIds={dish.ingredients.map(ingredient => ingredient.ingredientId)}
         />
         <EntityTable

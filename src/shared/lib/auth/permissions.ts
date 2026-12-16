@@ -5,6 +5,7 @@ export const PERMISSIONS = {
   restaurantsRead: 'restaurants.read',
   restaurantsUpdate: 'restaurants.update',
   categoriesRead: 'categories.read',
+  ingredientsRead: 'ingredients.read',
   specificationsRead: 'specifications.read',
   dishesRead: 'dishes.read',
   dishesCreate: 'dishes.create',
