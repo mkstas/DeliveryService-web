@@ -1,4 +1,6 @@
+export * from './address-map-field';
 export * from './code-field';
+export * from './consent-checkbox-field';
 export * from './form-dialog';
 export * from './form-shell';
 export * from './image-upload-dialog';

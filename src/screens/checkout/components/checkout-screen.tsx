@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  AddressMapField,
   clearServerErrors,
   FormShell,
   getServerErrorMessage,
@@ -23,7 +24,7 @@ import {
   Separator,
   Skeleton,
 } from '@/shared/ui';
-import { CreditCardIcon, LockIcon, ReceiptTextIcon, StoreIcon, TruckIcon } from 'lucide-react';
+import { CreditCardIcon, LockIcon, ReceiptTextIcon, TruckIcon } from 'lucide-react';
 import { notFound, useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
@@ -89,14 +90,7 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
   return (
     <FormShell form={form}>
       <FieldGroup>
-        <TextField
-          form={form}
-          name='address'
-          label='Адрес доставки'
-          icon={StoreIcon}
-          autoComplete='street-address'
-          placeholder='Улица, дом, квартира'
-        />
+        <AddressMapField form={form} name='address' label='Адрес доставки' />
 
         <fieldset className='flex flex-col gap-3 rounded-xl border p-3'>
           <legend className='flex items-center gap-2 px-1 text-xs font-medium text-muted-foreground'>
@@ -216,8 +210,6 @@ export const CheckoutScreen = () => {
                 </li>
               ))}
             </ul>
-
-            <Separator />
 
             <div className='flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5'>
               <span className='text-sm text-muted-foreground'>Итого</span>

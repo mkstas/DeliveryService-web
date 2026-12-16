@@ -2,18 +2,18 @@
 
 import { type EntityColumn, EntityTable, RemoveDialog } from '@/features/crud';
 import {
+  AddressMapField,
   clearServerErrors,
   FormDialog,
   FormShell,
   getServerErrorMessage,
   setServerError,
   SubmitButton,
-  TextField,
 } from '@/features/form';
 import type { RestaurantAddress } from '@/shared/api';
 import { FieldGroup } from '@/shared/ui';
 import { type FC } from 'react';
-import { ChevronDownIcon, MapPinIcon, PencilIcon } from 'lucide-react';
+import { ChevronDownIcon, PencilIcon } from 'lucide-react';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import {
@@ -58,9 +58,9 @@ const AddressForm: FC<AddressFormProps> = ({ initialAddress = '', onSubmit, onSu
 
   return (
     <FormShell form={form}>
-      <FieldGroup className='sm:flex-row sm:items-start sm:gap-3'>
-        <TextField form={form} name='address' icon={MapPinIcon} autoComplete='off' placeholder='Адрес заведения' />
-        <SubmitButton form={form} className='max-sm:w-full'>
+      <FieldGroup>
+        <AddressMapField form={form} name='address' label='Адрес заведения' />
+        <SubmitButton form={form} className='w-full'>
           {submitLabel}
         </SubmitButton>
       </FieldGroup>

@@ -1,13 +1,13 @@
 'use client';
 
 import {
+  AddressMapField,
   clearServerErrors,
   FormDialog,
   FormShell,
   getServerErrorMessage,
   setServerError,
   SubmitButton,
-  TextField,
 } from '@/features/form';
 import type { RestaurantAddress } from '@/shared/api';
 import { FieldGroup } from '@/shared/ui';
@@ -62,7 +62,7 @@ const UpdateAddressForm: FC<UpdateAddressFormProps> = ({ restaurantId, address, 
   return (
     <FormShell form={form}>
       <FieldGroup>
-        <TextField form={form} name='address' label='Адрес' placeholder='Адрес ресторана' autoComplete='off' />
+        <AddressMapField form={form} name='address' label='Адрес ресторана' />
         <SubmitButton form={form} className='w-full'>
           Обновить адрес
         </SubmitButton>

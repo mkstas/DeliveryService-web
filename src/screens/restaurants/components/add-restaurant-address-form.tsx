@@ -1,16 +1,15 @@
 'use client';
 
 import {
+  AddressMapField,
   clearServerErrors,
   FormShell,
   getServerErrorMessage,
   setServerError,
   SubmitButton,
-  TextField,
 } from '@/features/form';
 import { FieldGroup } from '@/shared/ui';
 import { type FC } from 'react';
-import { MapPinIcon } from 'lucide-react';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import { useAddRestaurantAddress } from '../hooks/mutations';
@@ -53,9 +52,9 @@ export const AddRestaurantAddressForm: FC<AddRestaurantAddressFormProps> = ({ re
 
   return (
     <FormShell form={form}>
-      <FieldGroup className='sm:flex-row sm:items-start sm:gap-3'>
-        <TextField form={form} name='address' icon={MapPinIcon} autoComplete='off' placeholder='Адрес ресторана' />
-        <SubmitButton form={form} className='max-sm:w-full'>
+      <FieldGroup>
+        <AddressMapField form={form} name='address' label='Адрес ресторана' />
+        <SubmitButton form={form} className='w-full'>
           Добавить
         </SubmitButton>
       </FieldGroup>

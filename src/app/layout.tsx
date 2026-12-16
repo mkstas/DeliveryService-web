@@ -1,6 +1,7 @@
 import { QueryProvider } from '@/shared/lib/providers';
 import { TooltipProvider } from '@/shared/ui';
 import { cn } from 'cn';
+import 'leaflet/dist/leaflet.css';
 import { Noto_Sans } from 'next/font/google';
 import './globals.css';
 

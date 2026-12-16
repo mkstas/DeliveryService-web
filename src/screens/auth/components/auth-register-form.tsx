@@ -2,6 +2,7 @@
 
 import {
   clearServerErrors,
+  ConsentCheckboxField,
   FormShell,
   getServerErrorMessage,
   PasswordField,
@@ -24,6 +25,7 @@ const registerFormSchema = z.object({
   name: z.string().trim().min(1, 'Имя не может быть пустым').max(256, 'Максимальная длина 256 символов'),
   emailAddress: z.email('Неверный формат эл. почты').max(254, 'Максимальная длина 254 символа'),
   password: z.string().min(8, 'Минимальная длина 8 символов').max(32, 'Максимальная длина 32 символа'),
+  acceptLegalDocuments: z.boolean().refine(value => value, 'Необходимо согласие с документами сервиса'),
 });
 
 type RegisterFormSchema = z.infer<typeof registerFormSchema>;
@@ -37,6 +39,7 @@ export const AuthRegisterForm: FC = () => {
       name: '',
       emailAddress: '',
       password: '',
+      acceptLegalDocuments: false,
     } as RegisterFormSchema,
     validators: {
       onChange: registerFormSchema,
@@ -90,6 +93,7 @@ export const AuthRegisterForm: FC = () => {
           autoComplete='new-password'
           placeholder='Введите пароль'
         />
+        <ConsentCheckboxField form={form} name='acceptLegalDocuments' />
         <SubmitButton form={form} size='lg' className='w-full'>
           Зарегистрироваться
         </SubmitButton>

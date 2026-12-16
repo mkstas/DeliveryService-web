@@ -6,6 +6,8 @@ export const ROUTES = {
   LOGIN: '/auth',
   REGISTER: '/auth/register',
   CONFIRM: '/auth/confirm',
+  PRIVACY_POLICY: '/privacy',
+  USER_AGREEMENT: '/user-agreement',
   SYSTEM: '/system',
   SYSTEM_USERS: '/system/users',
   SYSTEM_ROLES: '/system/roles',
