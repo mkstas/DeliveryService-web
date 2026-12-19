@@ -1,9 +1,11 @@
 import { apiEndpoints, http, queryKeys } from '@/shared/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  AddMyRestaurantAddressData,
   CreateMyDishData,
   CreateMyDishSpecificationData,
   UpdateMyDishSpecificationData,
+  UpdateMyRestaurantAddressData,
   UpdateMyRestaurantData,
 } from '../types';
 
@@ -82,8 +84,8 @@ export const useAddMyRestaurantAddress = () => {
   const invalidate = useInvalidateRestaurant();
 
   return useMutation({
-    mutationFn: (address: string) =>
-      http<void>(apiEndpoints.restaurants.myAddresses, { method: 'POST', body: { address } }),
+    mutationFn: (data: AddMyRestaurantAddressData) =>
+      http<void>(apiEndpoints.restaurants.myAddresses, { method: 'POST', body: data }),
     onSuccess: invalidate,
   });
 };
@@ -95,8 +97,8 @@ export const useUpdateMyRestaurantAddress = () => {
   const invalidate = useInvalidateRestaurant();
 
   return useMutation({
-    mutationFn: ({ addressId, address }: { addressId: string; address: string }) =>
-      http<void>(apiEndpoints.restaurants.myAddress(addressId), { method: 'PUT', body: { address } }),
+    mutationFn: ({ addressId, ...data }: UpdateMyRestaurantAddressData & { addressId: string }) =>
+      http<void>(apiEndpoints.restaurants.myAddress(addressId), { method: 'PUT', body: data }),
     onSuccess: invalidate,
   });
 };

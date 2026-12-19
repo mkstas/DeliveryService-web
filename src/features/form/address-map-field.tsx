@@ -14,9 +14,11 @@ type AddressMapFieldProps = {
   form: AnyReactFormApi;
   name: string;
   label?: string;
+  latitudeName?: string;
+  longitudeName?: string;
 };
 
-export const AddressMapField = ({ form, name, label }: AddressMapFieldProps) => {
+export const AddressMapField = ({ form, name, label, latitudeName, longitudeName }: AddressMapFieldProps) => {
   return (
     <form.Field
       name={name}
@@ -32,7 +34,11 @@ export const AddressMapField = ({ form, name, label }: AddressMapFieldProps) => 
             {label && <FieldTitle>{label}</FieldTitle>}
             <AddressMap
               value={(field.state.value as string) ?? ''}
-              onChange={value => field.handleChange(value)}
+              onChange={(value, coordinates) => {
+                field.handleChange(value);
+                if (coordinates && latitudeName) form.setFieldValue(latitudeName, coordinates.latitude);
+                if (coordinates && longitudeName) form.setFieldValue(longitudeName, coordinates.longitude);
+              }}
               label={label?.toLocaleLowerCase('ru-RU') ?? 'адрес'}
             />
             {isError && (

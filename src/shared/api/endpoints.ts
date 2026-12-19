@@ -80,6 +80,8 @@ export const apiEndpoints = {
     paged: 'orders/page',
     byId: (orderId: string) => `orders/${orderId}`,
     status: (orderId: string) => `orders/${orderId}/status`,
+    partStatus: (orderId: string, partId: string) => `orders/${orderId}/parts/${partId}/status`,
+    partAddress: (orderId: string, partId: string) => `orders/${orderId}/parts/${partId}/address`,
     me: 'orders/me',
     pagedMe: 'orders/me/page',
     client: 'orders/client',

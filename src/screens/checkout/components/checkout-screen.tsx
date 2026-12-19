@@ -13,17 +13,7 @@ import {
 import { useCartSummary, useRemoveCartItem } from '@/screens/cart';
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  DotGrid,
-  FieldGroup,
-  GradientText,
-  Separator,
-  Skeleton,
-} from '@/shared/ui';
+import { Card, CardContent, CardHeader, CardTitle, DotGrid, FieldGroup, GradientText, Skeleton } from '@/shared/ui';
 import { CreditCardIcon, LockIcon, ReceiptTextIcon, TruckIcon } from 'lucide-react';
 import { notFound, useRouter } from 'next/navigation';
 import { z } from 'zod';
@@ -35,18 +25,25 @@ const CVV_LENGTH = 3;
 
 const onlyDigits = (value: string) => value.replace(/\D/g, '');
 
-const checkoutFormSchema = z.object({
-  address: z.string().trim().min(1, 'Укажите адрес доставки').max(256, 'Максимальная длина 256 символов'),
-  comment: z.string().trim().max(1024, 'Максимальная длина 1024 символа'),
-  cardNumber: z
-    .string()
-    .trim()
-    .refine(value => onlyDigits(value).length === CARD_NUMBER_LENGTH, 'Номер карты должен содержать 16 цифр'),
-  cvv: z
-    .string()
-    .trim()
-    .refine(value => onlyDigits(value).length === CVV_LENGTH, `CVV-код состоит из ${CVV_LENGTH} цифр`),
-});
+const checkoutFormSchema = z
+  .object({
+    address: z.string().trim().min(1, 'Укажите адрес доставки').max(256, 'Максимальная длина 256 символов'),
+    deliveryLatitude: z.number().min(-90).max(90).nullable(),
+    deliveryLongitude: z.number().min(-180).max(180).nullable(),
+    comment: z.string().trim().max(1024, 'Максимальная длина 1024 символа'),
+    cardNumber: z
+      .string()
+      .trim()
+      .refine(value => onlyDigits(value).length === CARD_NUMBER_LENGTH, 'Номер карты должен содержать 16 цифр'),
+    cvv: z
+      .string()
+      .trim()
+      .refine(value => onlyDigits(value).length === CVV_LENGTH, `CVV-код состоит из ${CVV_LENGTH} цифр`),
+  })
+  .refine(value => value.deliveryLatitude !== null && value.deliveryLongitude !== null, {
+    message: 'Выберите адрес на карте',
+    path: ['address'],
+  });
 
 type CheckoutFormSchema = z.infer<typeof checkoutFormSchema>;
 
@@ -59,7 +56,14 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
   const { summary } = useCartSummary();
 
   const form = useForm({
-    defaultValues: { address: '', comment: '', cardNumber: '', cvv: '' } as CheckoutFormSchema,
+    defaultValues: {
+      address: '',
+      deliveryLatitude: null,
+      deliveryLongitude: null,
+      comment: '',
+      cardNumber: '',
+      cvv: '',
+    } as CheckoutFormSchema,
     validators: { onChange: checkoutFormSchema },
     onSubmit: async ({ value }) => {
       clearServerErrors(form, ['address', 'cardNumber']);
@@ -68,6 +72,8 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
         await createOrder.mutateAsync({
           status: ORDER_INITIAL_STATUS,
           address: value.address.trim(),
+          deliveryLatitude: value.deliveryLatitude ?? 0,
+          deliveryLongitude: value.deliveryLongitude ?? 0,
           cardNumber: onlyDigits(value.cardNumber),
           cost,
           details,
@@ -90,7 +96,13 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
   return (
     <FormShell form={form}>
       <FieldGroup>
-        <AddressMapField form={form} name='address' label='Адрес доставки' />
+        <AddressMapField
+          form={form}
+          name='address'
+          label='Адрес доставки'
+          latitudeName='deliveryLatitude'
+          longitudeName='deliveryLongitude'
+        />
 
         <fieldset className='flex flex-col gap-3 rounded-xl border p-3'>
           <legend className='flex items-center gap-2 px-1 text-xs font-medium text-muted-foreground'>

@@ -26,10 +26,14 @@ export type RemoveRestaurantUserData = {
 export type AddRestaurantAddressData = {
   restaurantId: string;
   address: string;
+  latitude: number;
+  longitude: number;
 };
 
 export type UpdateRestaurantAddressData = {
   address: string;
+  latitude: number;
+  longitude: number;
 };
 
 export type RemoveRestaurantAddressData = {

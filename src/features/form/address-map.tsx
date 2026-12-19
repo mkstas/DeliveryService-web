@@ -10,9 +10,14 @@ const DEFAULT_ZOOM = 13;
 const REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse';
 const SEARCH_URL = 'https://nominatim.openstreetmap.org/search';
 
+type AddressCoordinates = {
+  latitude: number;
+  longitude: number;
+};
+
 type AddressMapProps = {
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, coordinates?: AddressCoordinates) => void;
   label: string;
 };
 
@@ -123,10 +128,10 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
   );
 
   const applyAddress = useCallback(
-    (address: string) => {
+    (address: string, coordinates?: AddressCoordinates) => {
       lastSyncedValueRef.current = address;
       setDraft(address);
-      onChange(address);
+      onChange(address, coordinates);
     },
     [onChange],
   );
@@ -158,7 +163,7 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
             const shortAddress = await fetchShortAddress(coordinates[0], coordinates[1], controller.signal);
 
             if (shortAddress) {
-              applyAddress(shortAddress);
+              applyAddress(shortAddress, { latitude: coordinates[0], longitude: coordinates[1] });
             }
           } catch {
             return;
@@ -202,7 +207,7 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
           const shortAddress = formatAddress(result.address) ?? (await fetchShortAddress(lat, lon, controller.signal));
 
           if (shortAddress) {
-            applyAddress(shortAddress);
+            applyAddress(shortAddress, { latitude: lat, longitude: lon });
           }
         } catch {
           return;
@@ -218,7 +223,7 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
     const fallback = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
 
     setPosition([lat, lon]);
-    applyAddress(fallback);
+    applyAddress(fallback, { latitude: lat, longitude: lon });
     setStatus('');
     setIsBusy(true);
 
@@ -230,7 +235,7 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
       }
 
       if (shortAddress) {
-        applyAddress(shortAddress);
+        applyAddress(shortAddress, { latitude: lat, longitude: lon });
       } else {
         setStatus('Не удалось определить адрес, оставлены координаты точки');
       }
@@ -283,7 +288,7 @@ export const AddressMap = ({ value, onChange, label }: AddressMapProps) => {
 
       const shortAddress = formatAddress(result.address) ?? (await fetchShortAddress(lat, lon));
 
-      applyAddress(shortAddress ?? `${lat.toFixed(6)}, ${lon.toFixed(6)}`);
+      applyAddress(shortAddress ?? `${lat.toFixed(6)}, ${lon.toFixed(6)}`, { latitude: lat, longitude: lon });
     } catch {
       setStatus('Не удалось найти адрес');
     } finally {

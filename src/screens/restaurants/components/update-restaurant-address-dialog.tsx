@@ -17,9 +17,16 @@ import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import { useUpdateRestaurantAddress } from '../hooks/mutations';
 
-const updateAddressFormSchema = z.object({
-  address: z.string().trim().min(1, 'Адрес не может быть пустым').max(256, 'Максимальная длина 256 символов'),
-});
+const updateAddressFormSchema = z
+  .object({
+    address: z.string().trim().min(1, 'Адрес не может быть пустым').max(256, 'Максимальная длина 256 символов'),
+    latitude: z.number().min(-90).max(90).nullable(),
+    longitude: z.number().min(-180).max(180).nullable(),
+  })
+  .refine(value => value.latitude !== null && value.longitude !== null, {
+    message: 'Выберите адрес на карте',
+    path: ['address'],
+  });
 
 type UpdateAddressFormSchema = z.infer<typeof updateAddressFormSchema>;
 
@@ -35,6 +42,8 @@ const UpdateAddressForm: FC<UpdateAddressFormProps> = ({ restaurantId, address, 
   const form = useForm({
     defaultValues: {
       address: address.address,
+      latitude: address.latitude,
+      longitude: address.longitude,
     } as UpdateAddressFormSchema,
     validators: {
       onChange: updateAddressFormSchema,
@@ -47,6 +56,8 @@ const UpdateAddressForm: FC<UpdateAddressFormProps> = ({ restaurantId, address, 
           restaurantId,
           addressId: address.id,
           address: value.address.trim(),
+          latitude: value.latitude ?? 0,
+          longitude: value.longitude ?? 0,
         });
         onSuccess?.();
       } catch (error) {
@@ -62,7 +73,13 @@ const UpdateAddressForm: FC<UpdateAddressFormProps> = ({ restaurantId, address, 
   return (
     <FormShell form={form}>
       <FieldGroup>
-        <AddressMapField form={form} name='address' label='Адрес ресторана' />
+        <AddressMapField
+          form={form}
+          name='address'
+          label='Адрес ресторана'
+          latitudeName='latitude'
+          longitudeName='longitude'
+        />
         <SubmitButton form={form} className='w-full'>
           Обновить адрес
         </SubmitButton>

@@ -21,29 +21,54 @@ import {
   useRemoveMyRestaurantAddress,
   useUpdateMyRestaurantAddress,
 } from '../hooks/mutations';
+import type { AddMyRestaurantAddressData } from '../types';
 
-const addressFormSchema = z.object({
-  address: z.string().trim().min(1, 'Адрес не может быть пустым').max(256, 'Максимальная длина 256 символов'),
-});
+const addressFormSchema = z
+  .object({
+    address: z.string().trim().min(1, 'Адрес не может быть пустым').max(256, 'Максимальная длина 256 символов'),
+    latitude: z.number().min(-90).max(90).nullable(),
+    longitude: z.number().min(-180).max(180).nullable(),
+  })
+  .refine(value => value.latitude !== null && value.longitude !== null, {
+    message: 'Выберите адрес на карте',
+    path: ['address'],
+  });
 
 type AddressFormSchema = z.infer<typeof addressFormSchema>;
 
 type AddressFormProps = {
   initialAddress?: string;
-  onSubmit: (address: string) => Promise<void>;
+  initialLatitude?: number | null;
+  initialLongitude?: number | null;
+  onSubmit: (address: AddMyRestaurantAddressData) => Promise<void>;
   onSuccess?: () => void;
   submitLabel: string;
 };
 
-const AddressForm: FC<AddressFormProps> = ({ initialAddress = '', onSubmit, onSuccess, submitLabel }) => {
+const AddressForm: FC<AddressFormProps> = ({
+  initialAddress = '',
+  initialLatitude = null,
+  initialLongitude = null,
+  onSubmit,
+  onSuccess,
+  submitLabel,
+}) => {
   const form = useForm({
-    defaultValues: { address: initialAddress } as AddressFormSchema,
+    defaultValues: {
+      address: initialAddress,
+      latitude: initialLatitude,
+      longitude: initialLongitude,
+    } as AddressFormSchema,
     validators: { onChange: addressFormSchema },
     onSubmit: async ({ value }) => {
       clearServerErrors(form, ['address']);
 
       try {
-        await onSubmit(value.address.trim());
+        await onSubmit({
+          address: value.address.trim(),
+          latitude: value.latitude ?? 0,
+          longitude: value.longitude ?? 0,
+        });
         form.reset();
         onSuccess?.();
       } catch (error) {
@@ -59,7 +84,13 @@ const AddressForm: FC<AddressFormProps> = ({ initialAddress = '', onSubmit, onSu
   return (
     <FormShell form={form}>
       <FieldGroup>
-        <AddressMapField form={form} name='address' label='Адрес заведения' />
+        <AddressMapField
+          form={form}
+          name='address'
+          label='Адрес заведения'
+          latitudeName='latitude'
+          longitudeName='longitude'
+        />
         <SubmitButton form={form} className='w-full'>
           {submitLabel}
         </SubmitButton>
@@ -79,6 +110,14 @@ export const RestaurantAddressesDialog: FC<{ addresses: RestaurantAddress[] }> =
       cell: address => address.address,
     },
     {
+      header: 'Координаты',
+      cell: address => (
+        <span className='text-xs text-muted-foreground'>
+          {address.latitude.toFixed(5)}, {address.longitude.toFixed(5)}
+        </span>
+      ),
+    },
+    {
       header: 'Действия',
       className: 'text-right',
       cellClassName: 'flex justify-end gap-2',
@@ -92,8 +131,10 @@ export const RestaurantAddressesDialog: FC<{ addresses: RestaurantAddress[] }> =
             {close => (
               <AddressForm
                 initialAddress={address.address}
+                initialLatitude={address.latitude}
+                initialLongitude={address.longitude}
                 submitLabel='Сохранить'
-                onSubmit={value => updateAddress.mutateAsync({ addressId: address.id, address: value })}
+                onSubmit={data => updateAddress.mutateAsync({ addressId: address.id, ...data })}
                 onSuccess={close}
               />
             )}
@@ -117,7 +158,7 @@ export const RestaurantAddressesDialog: FC<{ addresses: RestaurantAddress[] }> =
       contentClassName='sm:max-w-2xl w-full'
     >
       <>
-        <AddressForm submitLabel='Добавить' onSubmit={value => addAddress.mutateAsync(value)} />
+        <AddressForm submitLabel='Добавить' onSubmit={data => addAddress.mutateAsync(data)} />
         <EntityTable
           items={addresses}
           columns={columns}

@@ -3,6 +3,18 @@ export type UpdateMyRestaurantData = {
   imageUrl: string | null;
 };
 
+export type AddMyRestaurantAddressData = {
+  address: string;
+  latitude: number;
+  longitude: number;
+};
+
+export type UpdateMyRestaurantAddressData = {
+  address: string;
+  latitude: number;
+  longitude: number;
+};
+
 export type CreateMyDishData = {
   categoryId: string;
   name: string;

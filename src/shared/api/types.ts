@@ -1,4 +1,4 @@
-export type PagedResult<T> = {
+﻿export type PagedResult<T> = {
   items: T[];
   page: number;
   pageSize: number;
@@ -35,6 +35,13 @@ export type User = {
 export type RestaurantAddress = {
   id: string;
   address: string;
+  latitude: number;
+  longitude: number;
+};
+
+export type RestaurantAddressOption = RestaurantAddress & {
+  distanceKmToClient: number | null;
+  isRecommended: boolean;
 };
 
 export type RestaurantUser = {
@@ -116,14 +123,47 @@ export type OrderDish = {
   quantity: number;
 };
 
+export type OrderItem = {
+  dishId: string;
+  dishName: string;
+  unitPrice: number;
+  quantity: number;
+};
+
+export type OrderRouteStop = {
+  restaurantId: string | null;
+  restaurantAddressId: string | null;
+  address: string;
+  latitude: number;
+  longitude: number;
+  kind: string;
+};
+
+export type OrderPart = {
+  id: string;
+  restaurantId: string;
+  restaurantName: string;
+  status: string;
+  assignedRestaurantAddressId: string | null;
+  recommendedRestaurantAddressId: string | null;
+  items: OrderItem[];
+  availableAddresses: RestaurantAddressOption[];
+};
+
 export type Order = {
   id: string;
   userId: string;
   status: string;
   address: string;
+  deliveryLatitude: number | null;
+  deliveryLongitude: number | null;
   cost: number;
   details: OrderDish[] | null;
   comment: string | null;
   cardNumber: string | null;
   createdAt: string;
+  estimatedDeliveryMinutes: number | null;
+  totalDistanceKm: number | null;
+  route: OrderRouteStop[] | null;
+  parts: OrderPart[];
 };

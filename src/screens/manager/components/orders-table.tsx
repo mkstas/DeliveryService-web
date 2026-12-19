@@ -1,15 +1,13 @@
 'use client';
 
 import type { EntityColumn } from '@/features/crud';
-import { OrderDetails } from '@/screens/orders/components/order-details';
-import { getOrderNumber, OrderDetailsDialog } from '@/screens/orders/components/order-details-dialog';
-import { OrderStatusSelect } from '@/screens/orders/components/order-status-select';
+import { getOrderNumber, OrderDetailsDialog, OrderPartAddressSelect, OrderPartStatusSelect } from '@/screens/orders';
 import { OrdersByStatus } from '@/screens/orders/components/orders-by-status';
-import type { Order } from '@/shared/api';
-import { Button } from '@/shared/ui';
+import type { Order, OrderPart } from '@/shared/api';
+import { Badge, Button } from '@/shared/ui';
 import { type FC, useState } from 'react';
 import { ArrowRightIcon } from 'lucide-react';
-import { useMyRestaurantOrders } from '../hooks/queries';
+import { useMyRestaurant, useMyRestaurantOrders } from '../hooks/queries';
 
 const costFormatter = new Intl.NumberFormat('ru-RU', {
   minimumFractionDigits: 2,
@@ -18,7 +16,11 @@ const costFormatter = new Intl.NumberFormat('ru-RU', {
 
 export const OrdersTable: FC = () => {
   const { data, isLoading } = useMyRestaurantOrders();
+  const { data: restaurant } = useMyRestaurant();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+
+  const getManagedPart = (order: Order): OrderPart | undefined =>
+    order.parts.find(part => part.restaurantId === restaurant?.id) ?? order.parts[0];
 
   const columns: EntityColumn<Order>[] = [
     {
@@ -27,11 +29,21 @@ export const OrdersTable: FC = () => {
     },
     {
       header: 'Статус',
-      cell: order => <OrderStatusSelect order={order} />,
+      cell: order => {
+        const part = getManagedPart(order);
+        return part ? <OrderPartStatusSelect orderId={order.id} part={part} /> : '—';
+      },
     },
     {
-      header: 'Адрес',
+      header: 'Адрес доставки',
       cell: order => order.address,
+    },
+    {
+      header: 'Адрес заведения',
+      cell: order => {
+        const part = getManagedPart(order);
+        return part ? <OrderPartAddressSelect orderId={order.id} part={part} /> : '—';
+      },
     },
     {
       header: 'Стоимость',
@@ -39,7 +51,23 @@ export const OrdersTable: FC = () => {
     },
     {
       header: 'Состав',
-      cell: order => <OrderDetails details={order.details} />,
+      cell: order => {
+        const items = getManagedPart(order)?.items ?? [];
+
+        if (items.length === 0) {
+          return <span className='text-muted-foreground'>—</span>;
+        }
+
+        return (
+          <div className='flex flex-wrap gap-1'>
+            {items.map(item => (
+              <Badge key={item.dishId} variant='outline'>
+                {item.dishName} ×{item.quantity}
+              </Badge>
+            ))}
+          </div>
+        );
+      },
     },
     {
       header: 'Действия',
