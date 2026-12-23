@@ -50,6 +50,7 @@ export const OrderPartStatusSelect: FC<OrderPartControlsProps> = ({ orderId, par
 
 export const OrderPartAddressSelect: FC<OrderPartControlsProps> = ({ orderId, part }) => {
   const assignAddress = useAssignOrderPartAddress();
+  const selectedAddress = part.availableAddresses.find(address => address.id === part.assignedRestaurantAddressId);
 
   return (
     <Select
@@ -62,7 +63,7 @@ export const OrderPartAddressSelect: FC<OrderPartControlsProps> = ({ orderId, pa
       }}
     >
       <SelectTrigger size='sm' className='w-64' aria-label={`Адрес заведения ${part.restaurantName}`}>
-        <SelectValue placeholder='Адрес не назначен' />
+        <SelectValue placeholder='Адрес не назначен'>{selectedAddress?.address}</SelectValue>
       </SelectTrigger>
       <SelectContent>
         {part.availableAddresses.map(address => (
